@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Ejecutar las migraciones.
+     */
+    public function up(): void
+    {
+        Schema::table('usuarios', function (Blueprint $table) {
+            $table->integer('altura')->nullable()->after('peso')->comment('Altura en centímetros');
+            $table->integer('edad')->nullable()->after('altura');
+            $table->string('genero')->nullable()->after('edad');
+        });
+    }
+
+    /**
+     * Revertir las migraciones.
+     */
+    public function down(): void
+    {
+        Schema::table('usuarios', function (Blueprint $table) {
+            $table->dropColumn(['altura', 'edad', 'genero']);
+        });
+    }
+};
