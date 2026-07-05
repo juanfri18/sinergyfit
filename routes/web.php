@@ -7,6 +7,20 @@ use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ObjetivoController;
 use App\Http\Controllers\AuthController;
 
+// Sirve los ficheros de storage/app/public sin depender de symlink(). Algunos
+// hostings compartidos (p.ej. este plan de Hostinger) deshabilitan symlink()
+// y link() en php.ini por seguridad, asi que "php artisan storage:link" no
+// puede funcionar nunca ahi. Si el symlink SI existe (Docker/local), Apache
+// sirve el fichero estatico directamente y esta ruta ni se llega a ejecutar.
+Route::get('/storage/{path}', function (string $path) {
+    $root = realpath(storage_path('app/public'));
+    $target = realpath(storage_path('app/public/' . $path));
+
+    abort_unless($root && $target && str_starts_with($target, $root), 404);
+
+    return response()->file($target);
+})->where('path', '.*')->name('storage.local');
+
 // Rutas Públicas de Autenticación (Solo para invitados)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
