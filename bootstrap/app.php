@@ -17,6 +17,26 @@ $app = new Illuminate\Foundation\Application(
 
 /*
 |--------------------------------------------------------------------------
+| Despliegues donde la carpeta publica no es "public/" hija directa
+|--------------------------------------------------------------------------
+|
+| Algunos hostings (p.ej. el despliegue Git de Hostinger, que solo permite
+| desplegar dentro de public_html) obligan a que este proyecto entero viva
+| en una subcarpeta de la carpeta publica real, en vez de tener "public/"
+| como hija directa. Para esos casos se define APP_PUBLIC_PATH en el .env
+| de ESE servidor (nunca en local/Docker, donde no hace falta) con la ruta
+| relativa desde la raiz del proyecto hasta la carpeta publica real.
+| Ejemplo: si el proyecto esta en public_html/sinergyfit_app/, se pone
+| APP_PUBLIC_PATH=.. (la carpeta publica es el directorio padre).
+|
+*/
+
+if ($publicPathOverride = $_ENV['APP_PUBLIC_PATH'] ?? null) {
+    $app->usePublicPath($app->basePath($publicPathOverride));
+}
+
+/*
+|--------------------------------------------------------------------------
 | Bind Important Interfaces
 |--------------------------------------------------------------------------
 |
