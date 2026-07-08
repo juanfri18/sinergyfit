@@ -42,8 +42,22 @@
         .menu-link.active { background-color: rgba(42, 81, 153, 0.1); color: var(--primary-color); }
         .menu-link.logout { color: #dc3545; margin-top: auto; }
         .menu-link.logout:hover { background-color: rgba(220, 53, 69, 0.1); color: #c82333; }
+
+        /* Cabecera responsive: en movil, logo/texto/avatar tienen tamano fijo (inline)
+           y no caben en una fila, por eso se necesita !important para ganarle a los
+           estilos inline de navbar.blade.php */
+        @media (max-width: 576px) {
+            .navbar-container-custom { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+            .navbar-brand-group { gap: 0.35rem; }
+            .navbar-btn-menu { padding: 6px 9px !important; }
+            .navbar-logo-img { height: 42px !important; }
+            .navbar-text-main { font-size: 0.95rem !important; letter-spacing: 0.5px !important; }
+            .navbar-text-fit { font-size: 1.15rem !important; }
+            .navbar-avatar-pill { padding: 4px 10px !important; }
+            .navbar-avatar-img { width: 34px !important; height: 34px !important; }
+        }
         /* Permite inyectar estilos específicos de cada página */
-        @yield('css_extra') 
+        @yield('css_extra')
     </style>
 </head>
 <body>

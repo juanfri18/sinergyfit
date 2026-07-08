@@ -133,6 +133,14 @@ class Usuario extends Authenticatable
     }
 
     /**
+     * Cuentas de login social (Google, Facebook, Apple) enlazadas a este usuario.
+     */
+    public function cuentasSociales()
+    {
+        return $this->hasMany(CuentaSocial::class, 'usuario_id');
+    }
+
+    /**
      * Calcula la racha actual de días consecutivos entrenando.
      */
     public function calcularRacha()

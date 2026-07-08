@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
 
 class PerfilController extends Controller
 {
@@ -25,7 +26,7 @@ class PerfilController extends Controller
         $request->validate([
             'nombre' => 'required|string|max:255',
             'correo' => 'required|email|max:255|unique:usuarios,correo,' . $usuario->id,
-            'contrasena' => 'nullable|string|min:8|confirmed',
+            'contrasena' => ['nullable', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
             'apellidos' => 'nullable|string|max:255',
             'biografia' => 'nullable|string|max:500',
             'peso' => 'nullable|numeric|min:20|max:300',

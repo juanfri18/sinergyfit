@@ -75,11 +75,13 @@
             </div>
 
             <button type="submit" class="btn btn-login shadow-sm">Entrar al panel</button>
-
-            <div class="mt-4 text-center">
-                <small class="text-muted">¿No tienes cuenta? <a href="/registro-usuario" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Regístrate aquí</a></small>
-            </div>
         </form>
+
+        @include('partials.social-login-buttons')
+
+        <div class="mt-4 text-center">
+            <small class="text-muted">¿No tienes cuenta? <a href="/registro-usuario" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Regístrate aquí</a></small>
+        </div>
     </div>
 
 

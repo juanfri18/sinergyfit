@@ -6,6 +6,7 @@ use App\Http\Controllers\MetricaController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ObjetivoController;
 use App\Http\Controllers\AuthController;
+use App\Http\Middleware\RequierePerfilCompleto;
 
 // Sirve los ficheros de storage/app/public sin depender de symlink(). Algunos
 // hostings compartidos (p.ej. este plan de Hostinger) deshabilitan symlink()
@@ -28,14 +29,31 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/registro-usuario', [AuthController::class, 'showRegisterForm'])->name('registro.form');
     Route::post('/registro-usuario', [AuthController::class, 'register'])->name('registro.post');
+
+    // Login social. Solo "google" tiene credenciales configuradas por ahora;
+    // facebook/apple devuelven un error controlado hasta que se activen (ver
+    // AuthController::redirectToProvider).
+    Route::get('/auth/{provider}/redirect', [AuthController::class, 'redirectToProvider'])
+        ->where('provider', 'google|facebook|apple')
+        ->name('auth.social.redirect');
+    Route::get('/auth/{provider}/callback', [AuthController::class, 'handleProviderCallback'])
+        ->where('provider', 'google|facebook|apple');
 });
 
 // Ruta de Logout (Solo para autenticados)
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-// Rutas Protegidas de la Aplicación
+// "Completar perfil" (altas por login social sin edad/altura/genero/nivel_actividad).
+// Middleware "auth" solamente, SIN RequierePerfilCompleto, para no crear un bucle
+// de redirecciones con el grupo protegido de abajo.
 Route::middleware(['auth'])->group(function () {
-    
+    Route::get('/completar-perfil', [AuthController::class, 'completarPerfilForm'])->name('perfil.completar');
+    Route::post('/completar-perfil', [AuthController::class, 'guardarPerfilCompletado']);
+});
+
+// Rutas Protegidas de la Aplicación
+Route::middleware(['auth', RequierePerfilCompleto::class])->group(function () {
+
     // Inicio / Dashboard
     Route::get('/', [EntrenamientoController::class, 'index'])->name('home');
 

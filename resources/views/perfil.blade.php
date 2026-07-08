@@ -88,7 +88,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="small fw-bold">Contraseña Nueva (dejar en blanco para conservar actual)</label>
-                                <input type="password" name="contrasena" class="form-control editable-field" placeholder="Mínimo 8 caracteres" readonly autocomplete="new-password">
+                                <input type="password" name="contrasena" class="form-control editable-field" placeholder="Mín. 8, mayús, minús, número y símbolo" readonly autocomplete="new-password">
                             </div>
                             <div class="col-md-6 offset-md-6">
                                 <label class="small fw-bold">Confirmar Contraseña Nueva</label>
