@@ -1,16 +1,3 @@
-# El .htaccess de la raiz del proyecto deniega todo por defecto (defensa para
-# cuando el proyecto queda anidado dentro de la carpeta publica real, p.ej.
-# en el despliegue de Hostinger). Esta carpeta "public/" SI debe ser accesible
-# siempre, tanto ahi como en local (XAMPP/Apache sirviendo htdocs/), asi que
-# se reautoriza explicitamente aqui.
-<IfModule mod_authz_core.c>
-    Require all granted
-</IfModule>
-<IfModule !mod_authz_core.c>
-    Order allow,deny
-    Allow from all
-</IfModule>
-
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
