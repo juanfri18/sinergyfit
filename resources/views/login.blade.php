@@ -84,6 +84,7 @@
         </div>
     </div>
 
+    @include('partials.cookie-banner')
 
 </body>
 </html>

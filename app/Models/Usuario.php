@@ -34,6 +34,7 @@ class Usuario extends Authenticatable
         'nombre',
         'correo',
         'contrasena',
+        'terminos_aceptados_en',
     ];
 
     /**
@@ -53,6 +54,7 @@ class Usuario extends Authenticatable
      */
     protected $casts = [
         'correo_verificado_en' => 'datetime',
+        'terminos_aceptados_en' => 'datetime',
         'contrasena' => 'hashed',
     ];
 

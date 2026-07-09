@@ -132,6 +132,14 @@
                 </div>
             </div>
 
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="acepta_terminos" id="aceptaTerminos" value="1" {{ old('acepta_terminos') ? 'checked' : '' }} required>
+                <label class="form-check-label small text-muted" for="aceptaTerminos">
+                    He leído y acepto la <a href="/legal/privacidad" target="_blank" style="color: var(--primary-color);">Política de Privacidad</a>
+                    y los <a href="/legal/terminos" target="_blank" style="color: var(--primary-color);">Términos y Condiciones</a>.
+                </label>
+            </div>
+
             <button type="submit" class="btn btn-login shadow-sm mb-3">Registrarse</button>
         </form>
 
@@ -142,6 +150,7 @@
         </div>
     </div>
 
+    @include('partials.cookie-banner')
 
 </body>
 </html>

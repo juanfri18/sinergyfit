@@ -61,15 +61,18 @@ class AuthController extends Controller
             'peso' => ['required', 'numeric', 'min:20', 'max:300'],
             'genero' => ['required', 'string', 'in:Hombre,Mujer'],
             'nivel_actividad' => ['required', 'string', 'in:Sedentario,Ligero,Moderado,Intenso,Muy Intenso'],
+            'acepta_terminos' => ['accepted'],
         ], [
             'correo.unique' => 'Este correo electrónico ya está registrado.',
             'contrasena.confirmed' => 'Las contraseñas no coinciden.',
+            'acepta_terminos.accepted' => 'Debes aceptar la Política de Privacidad y los Términos y Condiciones para registrarte.',
         ]);
 
         $usuario = Usuario::create([
             'nombre' => $request->nombre,
             'correo' => $request->correo,
             'contrasena' => Hash::make($request->contrasena),
+            'terminos_aceptados_en' => now(),
         ]);
 
         // Perfil ya relleno con los datos capturados en el registro (antes se creaba vacio)
@@ -160,13 +163,16 @@ class AuthController extends Controller
     // Mostrar formulario de "completar perfil" (altas por login social sin estos datos)
     public function completarPerfilForm()
     {
-        return view('auth.completar-perfil');
+        return view('auth.completar-perfil', [
+            'yaAceptoTerminos' => (bool) Auth::user()->terminos_aceptados_en,
+        ]);
     }
 
     // Procesar "completar perfil"
     public function guardarPerfilCompletado(Request $request)
     {
         $usuario = Auth::user();
+        $yaAceptoTerminos = (bool) $usuario->terminos_aceptados_en;
 
         $request->validate([
             'apellidos' => ['required', 'string', 'max:255'],
@@ -175,6 +181,10 @@ class AuthController extends Controller
             'peso' => ['required', 'numeric', 'min:20', 'max:300'],
             'genero' => ['required', 'string', 'in:Hombre,Mujer'],
             'nivel_actividad' => ['required', 'string', 'in:Sedentario,Ligero,Moderado,Intenso,Muy Intenso'],
+            // Solo obligatorio si todavia no habia aceptado (p.ej. alta nueva por Google)
+            'acepta_terminos' => [$yaAceptoTerminos ? 'nullable' : 'accepted'],
+        ], [
+            'acepta_terminos.accepted' => 'Debes aceptar la Política de Privacidad y los Términos y Condiciones para continuar.',
         ]);
 
         $perfil = $usuario->perfil ?? \App\Models\PerfilUsuario::create(['usuario_id' => $usuario->id]);
@@ -192,6 +202,10 @@ class AuthController extends Controller
             'altura' => $request->altura,
             'fecha_registro' => now()->toDateString(),
         ]);
+
+        if (! $yaAceptoTerminos) {
+            $usuario->forceFill(['terminos_aceptados_en' => now()])->save();
+        }
 
         return redirect('/')->with('msg', '¡Perfil completado! Ya puedes usar SinergyFit.');
     }

@@ -187,6 +187,18 @@
                         @endforelse
                     </div>
 
+                    <div class="text-center mt-5 pt-3 border-top">
+                        <small class="text-muted" style="font-size: 0.75rem;">
+                            <a href="{{ route('legal.aviso') }}" class="text-muted text-decoration-none">Aviso Legal</a>
+                            &middot;
+                            <a href="{{ route('legal.privacidad') }}" class="text-muted text-decoration-none">Privacidad</a>
+                            &middot;
+                            <a href="{{ route('legal.cookies') }}" class="text-muted text-decoration-none">Cookies</a>
+                            &middot;
+                            <a href="{{ route('legal.terminos') }}" class="text-muted text-decoration-none">Términos y Condiciones</a>
+                        </small>
+                    </div>
+
                 </div>
             </div>
         </div>

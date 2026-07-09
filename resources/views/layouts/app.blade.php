@@ -69,6 +69,8 @@
         @yield('contenido')
     </main>
 
+    @include('partials.cookie-banner')
+
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="/vendor/confetti/confetti.browser.min.js"></script>
 

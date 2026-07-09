@@ -6,6 +6,8 @@ use App\Http\Controllers\MetricaController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ObjetivoController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LegalController;
 use App\Http\Middleware\RequierePerfilCompleto;
 
 // Sirve los ficheros de storage/app/public sin depender de symlink(). Algunos
@@ -51,11 +53,21 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/completar-perfil', [AuthController::class, 'guardarPerfilCompletado']);
 });
 
+// Paginas legales (publicas, accesibles con o sin sesion)
+Route::get('/legal/aviso-legal', [LegalController::class, 'avisoLegal'])->name('legal.aviso');
+Route::get('/legal/privacidad', [LegalController::class, 'privacidad'])->name('legal.privacidad');
+Route::get('/legal/cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
+Route::get('/legal/terminos', [LegalController::class, 'terminos'])->name('legal.terminos');
+
+// Raiz del dominio: landing publica para invitados, dashboard para quien tiene sesion.
+// Publica a proposito (sin middleware 'auth') para que sirva de pagina de
+// captacion/SEO; RequierePerfilCompleto es no-op si no hay usuario autenticado.
+Route::get('/', [LandingController::class, 'index'])
+    ->name('home')
+    ->middleware(RequierePerfilCompleto::class);
+
 // Rutas Protegidas de la Aplicación
 Route::middleware(['auth', RequierePerfilCompleto::class])->group(function () {
-
-    // Inicio / Dashboard
-    Route::get('/', [EntrenamientoController::class, 'index'])->name('home');
 
     // Muro de Registro de Vista individual
     Route::get('/registro', function () {
